@@ -6,6 +6,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.db.database import engine, get_session
 
+from app.api import auth
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -14,6 +16,8 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="DROP", lifespan=lifespan)
+
+app.include_router(auth.router)
 
 
 @app.get("/health")
